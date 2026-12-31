@@ -1,4 +1,14 @@
 
+/* =========================================
+   ASOMI ENTERPRISE
+   HAPPY NEW YEAR 2027
+   COMPLETE STYLE.CSS
+========================================= */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Assamese:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* RESET */
 * {
   margin: 0;
   padding: 0;
@@ -8,22 +18,27 @@
 :root {
   --bg: #071b19;
   --gold: #e8c77b;
+  --gold-light: #fff1bd;
   --cream: #fff5dc;
   --red: #b83b35;
-  --muted: #b7c3b8;
+  --green: #168b52;
+  --muted: #aab9a9;
 }
 
-html, body {
+html {
   min-height: 100%;
-  background: var(--bg);
-  color: var(--cream);
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cream);
   font-family: "Noto Sans Assamese", sans-serif;
   overflow-x: hidden;
 }
 
+/* FIREWORKS CANVAS */
 #fireworks {
   position: fixed;
   inset: 0;
@@ -33,30 +48,41 @@ body {
   pointer-events: none;
 }
 
+/* TEXTURE */
 .grain {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: .11;
+  opacity: .1;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
 }
 
+/* MAIN PAGE */
 .page {
   position: relative;
   z-index: 2;
-  min-height: 100svh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   padding: 26px clamp(20px, 5vw, 76px) 22px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(31,87,68,.35), transparent 48%),
-    linear-gradient(135deg, #061714, #0b2922 55%, #071b19);
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(31,87,68,.35),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #061714,
+      #0b2922 55%,
+      #071b19
+    );
 }
 
-.page:before,
-.page:after {
+.page::before,
+.page::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -72,7 +98,7 @@ body {
     0 0 0 44px rgba(232,199,123,.02);
 }
 
-.page:after {
+.page::after {
   width: min(61vw, 700px);
   border-style: dashed;
   opacity: .55;
@@ -80,13 +106,13 @@ body {
 }
 
 /* HEADER */
-
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: relative;
   z-index: 4;
+  gap: 15px;
 }
 
 .brand {
@@ -115,7 +141,7 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 50%;
 }
 
@@ -135,6 +161,11 @@ body {
   color: var(--cream);
   padding: 9px 14px;
   cursor: pointer;
+  transition: .3s;
+}
+
+.sound-btn:hover {
+  background: rgba(232,199,123,.12);
 }
 
 .sound-icon {
@@ -142,8 +173,7 @@ body {
   font-size: 15px;
 }
 
-/* MAIN HERO */
-
+/* HERO SECTION */
 .hero {
   position: relative;
   z-index: 3;
@@ -151,6 +181,7 @@ body {
   margin: auto;
   padding: 70px 10px 65px;
   max-width: 900px;
+  width: 100%;
 }
 
 .eyebrow {
@@ -167,7 +198,11 @@ body {
 .eyebrow span {
   height: 1px;
   width: 35px;
-  background: linear-gradient(90deg, transparent, var(--gold));
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold)
+  );
 }
 
 .eyebrow span:last-child {
@@ -190,6 +225,7 @@ body {
   text-shadow: 0 4px 35px rgba(232,199,123,.16);
 }
 
+/* YEAR */
 .year-wrap {
   display: flex;
   align-items: center;
@@ -199,7 +235,8 @@ body {
 }
 
 .year {
-  font: 800 clamp(76px, 14vw, 150px)/1 "Playfair Display", serif;
+  font: 800 clamp(76px, 14vw, 150px)/1
+    "Playfair Display", serif;
   letter-spacing: 5px;
   background: linear-gradient(
     180deg,
@@ -210,7 +247,9 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 8px 20px rgba(213,166,76,.15));
+  filter: drop-shadow(
+    0 8px 20px rgba(213,166,76,.15)
+  );
 }
 
 .year-line {
@@ -219,6 +258,7 @@ body {
   background: var(--gold);
 }
 
+/* SUBTITLE */
 .subtitle {
   font: 700 13px "Playfair Display", serif;
   letter-spacing: 8px;
@@ -226,6 +266,7 @@ body {
   margin: 8px 0 23px;
 }
 
+/* GREETING MESSAGE */
 .message {
   font-size: clamp(17px, 2.2vw, 22px);
   line-height: 2;
@@ -236,14 +277,13 @@ body {
 
 .translation {
   font: italic 13px "Playfair Display", serif;
-  color: #aab9a9;
+  color: var(--muted);
   line-height: 1.8;
   margin: 0 auto 30px;
   max-width: 550px;
 }
 
 /* BUTTONS */
-
 .wish-btn,
 .whatsapp-btn {
   border: 1px solid var(--gold);
@@ -258,6 +298,7 @@ body {
   font: 700 10px "Playfair Display", serif;
   cursor: pointer;
   transition: .25s;
+  border-radius: 3px;
 }
 
 .wish-btn span {
@@ -273,23 +314,22 @@ body {
   box-shadow: 0 10px 30px #0004;
 }
 
-/* WHATSAPP SHARE */
-
+/* WHATSAPP BUTTON */
 .whatsapp-btn {
   display: block;
   margin: 15px auto 0;
-  background: #168b52;
+  background: var(--green);
   color: white;
-  border-color: #168b52;
+  border-color: var(--green);
 }
 
 .whatsapp-btn:hover {
   background: #20a563;
   color: white;
+  border-color: #20a563;
 }
 
 /* ASSAMESE DECORATIONS */
-
 .decor {
   position: absolute;
   z-index: 2;
@@ -299,6 +339,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  pointer-events: none;
 }
 
 .decor-left {
@@ -318,7 +359,6 @@ body {
 }
 
 /* JAAPI */
-
 .jaapi {
   width: 150px;
   height: 125px;
@@ -339,7 +379,11 @@ body {
     #8e6036 3deg 5deg,
     #e8d18e 5deg 7deg
   );
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  clip-path: polygon(
+    50% 0,
+    100% 100%,
+    0 100%
+  );
 }
 
 .jaapi-top {
@@ -349,8 +393,17 @@ body {
   top: 0;
   width: 27px;
   height: 30px;
-  background: linear-gradient(90deg, #a62e2b, #e5c16c, #a62e2b);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    90deg,
+    #a62e2b,
+    #e5c16c,
+    #a62e2b
+  );
+  clip-path: polygon(
+    50% 0,
+    100% 100%,
+    0 100%
+  );
 }
 
 .jaapi-rim {
@@ -360,12 +413,14 @@ body {
   right: 0;
   height: 13px;
   border-radius: 50%;
-  background: linear-gradient(#e8c77b, #8e6036);
+  background: linear-gradient(
+    #e8c77b,
+    #8e6036
+  );
   border: 2px solid #d4b56d;
 }
 
 /* GAMUSA */
-
 .gamusa {
   width: 135px;
   height: 85px;
@@ -377,8 +432,8 @@ body {
   overflow: hidden;
 }
 
-.gamusa:before,
-.gamusa:after {
+.gamusa::before,
+.gamusa::after {
   content: "";
   position: absolute;
   left: 0;
@@ -391,8 +446,13 @@ body {
   );
 }
 
-.gamusa:before { top: 0; }
-.gamusa:after { bottom: 0; }
+.gamusa::before {
+  top: 0;
+}
+
+.gamusa::after {
+  bottom: 0;
+}
 
 .gamusa i {
   position: absolute;
@@ -410,7 +470,6 @@ body {
 .gamusa i:nth-child(5) { left: 112px; }
 
 /* FOOTER */
-
 footer {
   position: relative;
   z-index: 3;
@@ -429,8 +488,7 @@ footer {
   font-size: 13px;
 }
 
-/* POPUP */
-
+/* WISH POPUP */
 .wish-modal {
   position: fixed;
   inset: 0;
@@ -455,7 +513,11 @@ footer {
   width: min(440px, 100%);
   padding: 45px 30px 35px;
   text-align: center;
-  background: linear-gradient(145deg, #12372c, #081e19);
+  background: linear-gradient(
+    145deg,
+    #12372c,
+    #081e19
+  );
   border: 1px solid rgba(232,199,123,.5);
   box-shadow: 0 25px 80px #0008;
   transform: translateY(15px);
@@ -508,6 +570,12 @@ footer {
   font-weight: 800;
   letter-spacing: 2px;
   cursor: pointer;
+  transition: .25s;
+}
+
+.copy-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
 }
 
 .copy-status {
@@ -518,29 +586,65 @@ footer {
   font-size: 12px;
 }
 
-/* ANIMATION */
-
+/* ANIMATIONS */
 @keyframes rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
   to {
     transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
-/* MOBILE RESPONSIVE */
+/* TABLET */
+@media (max-width: 900px) {
+  .decor-left {
+    left: 2%;
+  }
 
-@media(max-width:700px) {
+  .decor-right {
+    right: 2%;
+  }
+
+  .jaapi {
+    transform: scale(.8);
+  }
+
+  .gamusa {
+    transform: scale(.8) rotate(-8deg);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
 
   .page {
     padding: 20px 18px 18px;
+  }
+
+  .topbar {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 1px;
+    gap: 7px;
+  }
+
+  .brand .brand-mark {
+    width: 34px;
+    height: 34px;
   }
 
   .edition {
     display: none;
   }
 
-  .brand .brand-mark {
-    width: 34px;
-    height: 34px;
+  .sound-btn {
+    padding: 8px 10px;
+    font-size: 11px;
   }
 
   .hero {
@@ -561,8 +665,35 @@ footer {
     font-size: 8px;
   }
 
+  .assamese-title {
+    font-size: clamp(38px, 10vw, 65px);
+  }
+
+  .year {
+    font-size: clamp(65px, 18vw, 105px);
+    letter-spacing: 2px;
+  }
+
+  .year-wrap {
+    gap: 10px;
+  }
+
+  .year-line {
+    width: 20px;
+  }
+
   .subtitle {
     letter-spacing: 5px;
+    font-size: 11px;
+  }
+
+  .message {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .translation {
+    font-size: 12px;
   }
 
   .decor {
@@ -570,15 +701,16 @@ footer {
     bottom: 13%;
   }
 
-  .decor-left { left: -32px; }
-  .decor-right { right: -30px; }
+  .decor-left {
+    left: -32px;
+  }
+
+  .decor-right {
+    right: -30px;
+  }
 
   .decor-label {
     display: none;
-  }
-
-  .message {
-    font-size: 17px;
   }
 
   .desktop {
@@ -591,22 +723,53 @@ footer {
     gap: 9px;
   }
 
-  .page:before {
+  .page::before {
     width: 115vw;
   }
 
-  .page:after {
+  .page::after {
     width: 95vw;
   }
 }
 
-/* ACCESSIBILITY */
+/* SMALL MOBILE */
+@media (max-width: 380px) {
 
-@media(prefers-reduced-motion:reduce) {
+  .brand {
+    font-size: 11px;
+  }
+
+  .sound-btn {
+    font-size: 10px;
+    padding: 7px 8px;
+  }
+
+  .hero {
+    padding: 55px 0;
+  }
+
+  .assamese-title {
+    font-size: 36px;
+  }
+
+  .message {
+    font-size: 15px;
+  }
+
+  .wish-btn,
+  .whatsapp-btn {
+    padding: 12px 15px;
+    font-size: 9px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
   *,
-  *:before,
-  *:after {
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
