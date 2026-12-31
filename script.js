@@ -1,405 +1,313 @@
 
 /* ==========================================
-   ASOMI ENTERPRISE
-   HAPPY NEW YEAR 2027
-   COMPLETE JAVASCRIPT
-========================================== */
-
-
-/* ==========================================
-   1. FIREWORKS ANIMATION
+   ASOMI ENTERPRISE | NEW YEAR 2027
+   FIREWORKS + WISH + WHATSAPP + SOUND
 ========================================== */
 
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
-let width;
-let height;
-
-let particles = [];
-
-const colors = [
-  "#f4d58b",
-  "#d94c42",
-  "#9bc9a8",
-  "#fff0c7",
-  "#d8a94f"
-];
-
+let width = window.innerWidth;
+let height = window.innerHeight;
 
 function resizeCanvas() {
-
-  const ratio = window.devicePixelRatio || 1;
-
   width = window.innerWidth;
   height = window.innerHeight;
 
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
 
   canvas.style.width = width + "px";
   canvas.style.height = height + "px";
 
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-
-window.addEventListener("resize", resizeCanvas);
 
 resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
 
+/* FIREWORKS */
 
-/* FIREWORK BURST */
+let particles = [];
+let rockets = [];
 
-function burst(x, y) {
+const colors = [
+  "#f6d98c",
+  "#ffffff",
+  "#e8c77b",
+  "#e65d50",
+  "#67d6a0",
+  "#f7a84b"
+];
 
-  const color = colors[
-    Math.floor(Math.random() * colors.length)
-  ];
-
-  for (let i = 0; i < 62; i++) {
+class Particle {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
 
     const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
 
-    const speed = 1.1 + Math.random() * 4.2;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
 
-    particles.push({
-
-      x: x,
-      y: y,
-
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-
-      life: 65 + Math.random() * 25,
-      max: 90,
-
-      color: color,
-
-      size: 1 + Math.random() * 2
-
-    });
-
+    this.alpha = 1;
+    this.decay = Math.random() * 0.015 + 0.009;
+    this.size = Math.random() * 2.5 + 1;
+    this.gravity = 0.035;
   }
 
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+
+    this.vy += this.gravity;
+    this.vx *= 0.985;
+    this.vy *= 0.985;
+
+    this.alpha -= this.decay;
+  }
+
+  draw() {
+    ctx.globalAlpha = Math.max(this.alpha, 0);
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
 }
 
+class Rocket {
+  constructor() {
+    this.x = Math.random() * width;
+    this.y = height + 10;
 
-/* RANDOM FIREWORK */
+    this.targetY = Math.random() * height * 0.48 + 50;
+    this.speed = Math.random() * 3 + 5;
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
 
-function launchFirework() {
+  update() {
+    this.y -= this.speed;
 
-  const x = 70 + Math.random() * (width - 140);
+    if (this.y <= this.targetY) {
+      this.explode();
+      return false;
+    }
 
-  const y = 70 + Math.random() * height * 0.42;
+    return true;
+  }
 
-  burst(x, y);
+  draw() {
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
+  explode() {
+    const count = 45 + Math.floor(Math.random() * 35);
+
+    for (let i = 0; i < count; i++) {
+      particles.push(new Particle(this.x, this.y, this.color));
+    }
+  }
 }
-
 
 let lastLaunch = 0;
 
-
-function animate(time) {
-
+function animateFireworks(timestamp) {
   ctx.clearRect(0, 0, width, height);
 
-  if (time - lastLaunch > 1250) {
+  if (timestamp - lastLaunch > 950 + Math.random() * 700) {
+    if (rockets.length < 4) {
+      rockets.push(new Rocket());
+    }
 
-    launchFirework();
-
-    lastLaunch = time;
-
+    lastLaunch = timestamp;
   }
 
-  particles = particles.filter(p => p.life > 0);
+  rockets = rockets.filter(rocket => {
+    const active = rocket.update();
+    if (active) rocket.draw();
+    return active;
+  });
 
-  for (const p of particles) {
+  particles.forEach(particle => {
+    particle.update();
+    particle.draw();
+  });
 
-    p.x += p.vx;
-    p.y += p.vy;
+  particles = particles.filter(p => p.alpha > 0);
 
-    p.vy += 0.025;
-    p.vx *= 0.992;
-
-    p.life--;
-
-    ctx.globalAlpha = Math.max(0, p.life / p.max);
-
-    ctx.fillStyle = p.color;
-
-    ctx.beginPath();
-
-    ctx.arc(
-      p.x,
-      p.y,
-      p.size,
-      0,
-      Math.PI * 2
-    );
-
-    ctx.fill();
-
-  }
-
-  ctx.globalAlpha = 1;
-
-  requestAnimationFrame(animate);
-
+  requestAnimationFrame(animateFireworks);
 }
 
-requestAnimationFrame(animate);
+requestAnimationFrame(animateFireworks);
 
+/* WISH POPUP */
 
-/* ==========================================
-   2. WISH POPUP
-========================================== */
-
-const modal = document.getElementById("wishModal");
-
-const wishButton = document.getElementById("wishBtn");
-
-const closeButton = document.getElementById("closeBtn");
-
-
-wishButton.addEventListener("click", () => {
-
-  modal.classList.add("show");
-
-  modal.setAttribute("aria-hidden", "false");
-
-});
-
-
-function closeModal() {
-
-  modal.classList.remove("show");
-
-  modal.setAttribute("aria-hidden", "true");
-
-}
-
-
-closeButton.addEventListener("click", closeModal);
-
-
-modal.addEventListener("click", (event) => {
-
-  if (event.target === modal) {
-
-    closeModal();
-
-  }
-
-});
-
-
-document.addEventListener("keydown", (event) => {
-
-  if (event.key === "Escape") {
-
-    closeModal();
-
-  }
-
-});
-
-
-/* ==========================================
-   3. COPY WISH
-========================================== */
-
-const wishText =
-  "শুভ নৱবৰ্ষ ২০২৭! আপোনাৰ প্ৰতিটো দিন হাঁহি, মৰম আৰু আশাৰে ভৰি পৰক। নতুন বছৰৰ বহুত বহুত শুভেচ্ছা!";
-
-
-const copyButton = document.getElementById("copyBtn");
-
+const wishBtn = document.getElementById("wishBtn");
+const closeBtn = document.getElementById("closeBtn");
+const wishModal = document.getElementById("wishModal");
+const copyBtn = document.getElementById("copyBtn");
 const copyStatus = document.getElementById("copyStatus");
 
-
-copyButton.addEventListener("click", async () => {
-
-  try {
-
-    await navigator.clipboard.writeText(wishText);
-
-    copyStatus.textContent = "Wish copied successfully!";
-
-  }
-
-  catch (error) {
-
-    copyStatus.textContent = wishText;
-
-  }
-
-});
-
-
-/* ==========================================
-   4. WHATSAPP SHARE
-========================================== */
-
-const whatsappButton = document.getElementById("whatsappBtn");
-
-
-whatsappButton.addEventListener("click", async () => {
-
-  const message =
-    "🌸 শুভ নৱবৰ্ষ ২০২৭! 🌸\n\n" +
-    "নতুন বছৰে আপোনাৰ জীৱনলৈ কঢ়িয়াই আনক সুখ, শান্তি, সুস্বাস্থ্য আৰু সফলতা।\n\n" +
-    "Wishing you and your family a very Happy New Year 2027!\n\n" +
-    "— ASOMI ENTERPRISE";
-
-  const pageLink = window.location.href;
-
-  const shareText = message + "\n\n" + pageLink;
-
-  if (navigator.share) {
-
-    try {
-
-      await navigator.share({
-
-        title: "Happy New Year 2027",
-
-        text: message,
-
-        url: pageLink
-
-      });
-
-    }
-
-    catch (error) {
-
-      if (error.name !== "AbortError") {
-
-        openWhatsApp(shareText);
-
-      }
-
-    }
-
-  }
-
-  else {
-
-    openWhatsApp(shareText);
-
-  }
-
-});
-
-
-function openWhatsApp(text) {
-
-  const url =
-    "https://wa.me/?text=" + encodeURIComponent(text);
-
-  window.open(url, "_blank");
-
+function openWish() {
+  wishModal.classList.add("show");
+  wishModal.setAttribute("aria-hidden", "false");
 }
 
+function closeWish() {
+  wishModal.classList.remove("show");
+  wishModal.setAttribute("aria-hidden", "true");
+}
 
-/* ==========================================
-   5. SOUND ON / OFF
-========================================== */
+wishBtn.addEventListener("click", openWish);
+closeBtn.addEventListener("click", closeWish);
 
-let audioContext = null;
-
-const soundButton = document.getElementById("soundBtn");
-
-const soundText = document.getElementById("soundText");
-
-
-soundButton.addEventListener("click", () => {
-
-  const enabled =
-    soundButton.getAttribute("aria-pressed") !== "true";
-
-  soundButton.setAttribute(
-    "aria-pressed",
-    String(enabled)
-  );
-
-  soundText.textContent =
-    enabled ? "Sound on" : "Sound off";
-
-
-  if (enabled) {
-
-    try {
-
-      audioContext = audioContext ||
-        new (window.AudioContext || window.webkitAudioContext)();
-
-      if (audioContext.state === "suspended") {
-
-        audioContext.resume();
-
-      }
-
-      [523.25, 659.25, 783.99].forEach((frequency, index) => {
-
-        const oscillator = audioContext.createOscillator();
-
-        const gain = audioContext.createGain();
-
-        const startTime =
-          audioContext.currentTime + index * 0.18;
-
-        oscillator.frequency.value = frequency;
-
-        oscillator.type = "sine";
-
-        gain.gain.setValueAtTime(0.0001, startTime);
-
-        gain.gain.exponentialRampToValueAtTime(
-          0.07,
-          startTime + 0.03
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-          0.0001,
-          startTime + 0.5
-        );
-
-        oscillator.connect(gain);
-
-        gain.connect(audioContext.destination);
-
-        oscillator.start(startTime);
-
-        oscillator.stop(startTime + 0.55);
-
-      });
-
-    }
-
-    catch (error) {
-
-      console.log("Audio is not supported.");
-
-    }
-
+wishModal.addEventListener("click", function(event) {
+  if (event.target === wishModal) {
+    closeWish();
   }
-
-  else if (audioContext) {
-
-    audioContext.suspend();
-
-  }
-
 });
 
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeWish();
+  }
+});
 
-/* ==========================================
-   6. CONSOLE MESSAGE
-========================================== */
+/* COPY WISH */
 
-console.log(
-  "ASOMI ENTERPRISE - HAPPY NEW YEAR 2027"
-);
+const wishText =
+  "শুভ নৱবৰ্ষ ২০২৭! আপোনাৰ প্ৰতিটো দিন হাঁহি, মৰম আৰু আশাৰে ভৰি পৰক। সুখ, শান্তি, সুস্বাস্থ্য আৰু সফলতাৰ আন্তৰিক শুভেচ্ছা।";
+
+copyBtn.addEventListener("click", async function() {
+  try {
+    await navigator.clipboard.writeText(wishText);
+    copyStatus.textContent = "✓ Wish copied successfully!";
+  } catch (error) {
+    copyStatus.textContent = "Please copy this wish manually.";
+  }
+});
+
+/* WHATSAPP SHARE */
+
+const whatsappBtn = document.getElementById("whatsappBtn");
+
+whatsappBtn.addEventListener("click", async function() {
+  const shareText =
+    "🎉 শুভ নৱবৰ্ষ ২০২৭ 🎉\n\n" +
+    "নতুন বছৰে আপোনাৰ জীৱনলৈ কঢ়িয়াই আনক সুখ, শান্তি, সুস্বাস্থ্য আৰু সফলতা।\n\n" +
+    "Happy New Year 2027!\n" +
+    "With best wishes from ASOMI ENTERPRISE ❤️";
+
+  const shareData = {
+    title: "শুভ নৱবৰ্ষ ২০২৭",
+    text: shareText,
+    url: window.location.protocol.startsWith("http")
+      ? window.location.href
+      : ""
+  };
+
+  if (navigator.share && window.isSecureContext) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+
+  const whatsappURL =
+    "https://wa.me/?text=" + encodeURIComponent(
+      shareText + (shareData.url ? "\n\n" + shareData.url : "")
+    );
+
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+});
+
+/* SOUND BUTTON */
+
+const soundBtn = document.getElementById("soundBtn");
+const soundText = document.getElementById("soundText");
+const soundIcon = document.getElementById("soundIcon");
+
+let audioContext = null;
+let soundEnabled = false;
+let soundTimer = null;
+
+function playTone() {
+  if (!audioContext || !soundEnabled) return;
+
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  const frequency = notes[Math.floor(Math.random() * notes.length)];
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.035,
+    audioContext.currentTime + 0.05
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 0.65
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.7);
+}
+
+soundBtn.addEventListener("click", async function() {
+  try {
+    if (!audioContext) {
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) {
+        soundText.textContent = "NOT SUPPORTED";
+        return;
+      }
+
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+    soundEnabled = !soundEnabled;
+
+    if (soundEnabled) {
+      soundText.textContent = "SOUND ON";
+      soundIcon.textContent = "♫";
+
+      playTone();
+      soundTimer = setInterval(playTone, 1500);
+    } else {
+      soundText.textContent = "SOUND OFF";
+      soundIcon.textContent = "♪";
+
+      clearInterval(soundTimer);
+    }
+  } catch (error) {
+    soundText.textContent = "SOUND OFF";
+    soundEnabled = false;
+    clearInterval(soundTimer);
+  }
+});
+
+console.log("ASOMI ENTERPRISE - Happy New Year 2027 Loaded!");
