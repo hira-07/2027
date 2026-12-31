@@ -1,3 +1,157 @@
-<button class="whatsapp-btn" onclick="shareWhatsApp()">
-  ☘ SHARE ON WHATSAPP
-</button>
+
+<!DOCTYPE html>
+<html lang="as">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b19">
+
+  <title>শুভ নৱবৰ্ষ ২০২৭ | ASOMI ENTERPRISE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Assamese:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="fireworks"></canvas>
+  <div class="grain"></div>
+
+  <main class="page">
+
+    <!-- HEADER -->
+    <nav class="topbar">
+
+      <a class="brand" href="#" aria-label="Asomi Enterprise">
+        <span class="brand-mark">
+          <img src="asomi-logo.webp" alt="Asomi Enterprise Logo">
+        </span>
+        ASOMI ENTERPRISE
+      </a>
+
+      <span class="edition">A NEW BEGINNING · 2027</span>
+
+      <button class="sound-btn" id="soundBtn" type="button">
+        <span class="sound-icon">♫</span>
+        <span id="soundText">Sound off</span>
+      </button>
+
+    </nav>
+
+
+    <!-- MAIN HERO -->
+    <section class="hero">
+
+      <div class="eyebrow">
+        <span></span>
+        নতুন আশা · নতুন সপোন · নতুন আৰম্ভণি
+        <span></span>
+      </div>
+
+      <p class="pretitle">WISHING YOU A YEAR FULL OF JOY</p>
+
+      <h1 class="assamese-title">শুভ নৱবৰ্ষ</h1>
+
+      <div class="year-wrap">
+        <span class="year">2027</span>
+        <span class="year-line"></span>
+      </div>
+
+      <p class="subtitle">HAPPY NEW YEAR</p>
+
+      <p class="message">
+        নতুন বছৰে আপোনাৰ জীৱনলৈ কঢ়িয়াই আনক
+        <br class="desktop">
+        সুখ, শান্তি, সুস্বাস্থ্য আৰু সফলতা।
+      </p>
+
+      <p class="translation">
+        May this new year bring happiness, peace,
+        good health and success into your life.
+      </p>
+
+      <button class="wish-btn" id="wishBtn" type="button">
+        SEND A WISH <span>↗</span>
+      </button>
+
+      <button class="whatsapp-btn" id="whatsappBtn" type="button">
+        ☘ SHARE ON WHATSAPP
+      </button>
+
+    </section>
+
+
+    <!-- ASSAMESE DECORATIONS -->
+    <div class="decor decor-left" aria-hidden="true">
+
+      <div class="jaapi">
+        <div class="jaapi-top"></div>
+        <div class="jaapi-body"></div>
+        <div class="jaapi-rim"></div>
+      </div>
+
+      <span class="decor-label">অসমীয়া সংস্কৃতি</span>
+
+    </div>
+
+
+    <div class="decor decor-right" aria-hidden="true">
+
+      <div class="gamusa">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <span class="decor-label">শুভেচ্ছাৰে</span>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+      <span>MADE WITH LOVE IN ASSAM</span>
+      <span class="footer-dot">✦</span>
+      <span>নতুন বছৰৰ আন্তৰিক শুভকামনা</span>
+    </footer>
+
+  </main>
+
+
+  <!-- WISH POPUP -->
+  <div class="wish-modal" id="wishModal" aria-hidden="true">
+
+    <div class="modal-card" role="dialog" aria-modal="true">
+
+      <button class="close-btn" id="closeBtn" type="button">
+        ×
+      </button>
+
+      <div class="modal-star">✦</div>
+
+      <p class="modal-kicker">A LITTLE NOTE FOR YOU</p>
+
+      <h2>শুভ নৱবৰ্ষ ২০২৭</h2>
+
+      <p>
+        আপোনাৰ প্ৰতিটো দিন হাঁহি, মৰম আৰু আশাৰে
+        ভৰি পৰক। নতুন বছৰৰ বহুত বহুত শুভেচ্ছা!
+      </p>
+
+      <button class="copy-btn" id="copyBtn" type="button">
+        COPY WISH
+      </button>
+
+      <span class="copy-status" id="copyStatus"></span>
+
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
